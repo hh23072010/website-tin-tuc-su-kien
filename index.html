@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOANG.NET - Tin tức &amp; Sự kiện</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    body {
+      animation: fadeUp 0.45s ease-out both;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+      animation: pulseDot 1.6s infinite;
+    }
+
+    /* Fix chồng chữ carousel: chỉ slide .active mới hiển thị */
+    #heroCarousel .carousel-item {
+      display: none;
+      height: 340px;
+    }
+    #heroCarousel .carousel-item.active {
+      display: block;
+    }
+
+    /* Animation ảnh & card mượt */
+    .news-thumb {
+      transition: transform 0.35s ease;
+    }
+    article:hover .news-thumb,
+    .card:hover .news-thumb {
+      transform: scale(1.05);
+    }
+
+    .lift-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .lift-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0.75rem 1.5rem rgba(15, 23, 42, 0.12) !important;
+    }
+
+    /* Gạch chân chạy nhẹ trên nav */
+    .navbar .nav-link {
+      position: relative;
+    }
+    .navbar .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #0d6efd;
+      transition: width 0.25s ease;
+    }
+    .navbar .nav-link:hover::after,
+    .navbar .nav-link.text-primary::after {
+      width: 100%;
+    }
+
+    article a, footer a { transition: color 0.2s ease; }
+    article a:hover { color: #0d6efd !important; }
+    footer a:hover { color: #6ea8fe !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    .top-read-list .list-group-item {
+  border-radius: 8px;
+  padding: 10px 12px !important;
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.top-read-list .list-group-item::before {
+  color: #6c757d;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.top-read-list .list-group-item a {
+  transition: color 0.2s ease;
+}
+
+.top-read-list .list-group-item:hover {
+  background-color: #eef5ff;
+  transform: translateX(4px);
+}
+
+.top-read-list .list-group-item:hover::before,
+.top-read-list .list-group-item:hover a {
+  color: #0d6efd !important;
+}
+/* Thanh nút lọc phía trên */
+.filter-pills .btn {
+  border-color: #dee2e6;
+  background-color: #fff;
+  color: #334155;
+  transition: all 0.2s ease;
+}
+
+.filter-pills .btn:hover {
+  border-color: #0d6efd;
+  background-color: #0d6efd;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Card chuyên mục có viền nhấn phía trên */
+.topic-card {
+  border-top: 3px solid var(--topic-color, #0d6efd) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.topic-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(15, 23, 42, 0.1) !important;
+}
+
+.topic-code {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+  </style>
+</head>
+<body class="bg-light" id="top">
+  <header class="bg-white border-bottom sticky-top shadow-sm">
+    <div class="container py-3">
+      <div class="row align-items-center g-3">
+        <div class="col-6 col-md-3">
+          <a href="index.html" class="text-decoration-none fw-bold fs-4 text-primary">HOANG.NET</a>
+        </div>
+        <div class="col-12 col-md-6 order-3 order-md-2">
+          <form class="d-flex" action="tintuc.html" method="get">
+            <input class="form-control me-2" type="search" placeholder="tìm thông tin tin tức &amp; sự kiện...">
+            <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+          </form>
+        </div>
+        <div class="col-6 col-md-3 text-end order-2 order-md-3">
+          <a href="#" class="btn btn-outline-secondary btn-sm me-1" data-bs-toggle="modal" data-bs-target="#signin">
+            <i class="bi bi-person"></i> Đăng Nhập
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-top py-1">
+      <div class="container">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+          <span class="navbar-toggler-icon"></span> Danh mục
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav gap-lg-3 fw-semibold small text-uppercase">
+            <li class="nav-item"><a class="nav-link text-primary" href="index.html">Trang Chủ</a></li>
+            <li class="nav-item"><a class="nav-link" href="tintuc.html">Tin tức nổi bật</a></li>
+            <li class="nav-item"><a class="nav-link" href="sukien.html">Sự kiện Nổi Bật</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Carousel (đã fix chồng chữ) -->
+  <section class="container my-4">
+    <div id="heroCarousel" class="carousel slide rounded overflow-hidden shadow-sm" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+
+      <div class="carousel-inner">
+        <div class="carousel-item active position-relative bg-dark">
+          <img src="img/KHCN-1797984907-9947-1797991358.webp" class="w-100 h-100 object-fit-cover opacity-50" alt="KHCN 2026">
+          <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100 start-0 end-0 bottom-0 px-4">
+            <span class="badge text-bg-primary mb-2">Khoa học &amp; Công nghệ</span>
+            <h1 class="fw-bold fs-2 fs-md-1 mb-2">8 dấu ấn khoa học công nghệ Việt Nam 2026</h1>
+            <p class="col-lg-8 small mb-0">Việt Nam tiến thêm những bước mới trong làm chủ công nghệ chiến lược, nâng vị thế trên bản đồ đổi mới sáng tạo.</p>
+          </div>
+        </div>
+        <div class="carousel-item position-relative bg-dark">
+          <img src="img/VNEMoon-1797498421-5925-1797498457.webp" class="w-100 h-100 object-fit-cover opacity-50" alt="Siêu trăng">
+          <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100 start-0 end-0 bottom-0 px-4">
+            <span class="badge text-bg-info mb-2">Thiên văn</span>
+            <h2 class="fw-bold fs-2 mb-2">Siêu trăng sáng nhất năm sẽ xuất hiện đêm Giáng sinh</h2>
+            <p class="col-lg-8 small mb-0">Đợt trăng tròn cuối cùng của năm 2026 sẽ là kỳ trăng to và sáng nhất tính từ tháng 1/2018.</p>
+          </div>
+        </div>
+        <div class="carousel-item position-relative bg-dark">
+          <img src="img/wm1-wm1-a1-1798005770-9751-1798005835.webp" class="w-100 h-100 object-fit-cover opacity-50" alt="Cảnh báo iPhone">
+          <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100 start-0 end-0 bottom-0 px-4">
+            <span class="badge text-bg-warning mb-2">Bảo mật</span>
+            <h2 class="fw-bold fs-2 mb-2">Nhiều người dùng Facebook nhận cảnh báo cập nhật iPhone khẩn cấp</h2>
+            <p class="col-lg-8 small mb-0">Nhiều người dùng khi truy cập Facebook, Instagram tại Việt Nam bất ngờ nhận thông báo yêu cầu cập nhật.</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+
+    <!-- Thanh lọc nhanh -->
+<div class="d-flex flex-wrap gap-2 mt-3 small filter-pills">
+  <a href="#cntt-nhanh" class="btn btn-sm rounded-pill px-3">Tin nhanh</a>
+  <a href="#products" class="btn btn-sm rounded-pill px-3">Tin tức</a>
+  <a href="#sukien-nhanh" class="btn btn-sm rounded-pill px-3">Sự kiện</a>
+  <a href="#Góc Ảnh & Tư Liệu" class="btn btn-sm rounded-pill px-3">Góc Ảnh &amp; Tư Liệu</a>
+</div>
+
+<!-- Góc CNTT & Lập Trình -->
+<section id="cntt-nhanh" class="container my-4 px-0">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold mb-0 d-flex align-items-center gap-2">
+      <i class="bi bi-lightning-charge text-primary"></i>
+      <span>Điểm Tin Nhanh</span>
+    </h4>
+    <a href="tintuc.html" class="text-primary text-decoration-none small fw-semibold">
+      Tất cả tin <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-3 g-3">
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 rounded-3 topic-card" style="--topic-color: #0d6efd;">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge rounded-pill text-bg-primary px-3 py-2">Khoa học</span>
+            <i class="bi bi-cpu text-primary fs-5"></i>
+          </div>
+          <h6 class="card-title fw-bold mb-2">8 dấu ấn KHCN Việt Nam 2026</h6>
+          <p class="card-text small text-secondary mb-0">
+            Hạ tầng số, tốc độ kết nối và các bước tiến công nghệ chiến lược trong năm.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 rounded-3 topic-card" style="--topic-color: #198754;">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge rounded-pill text-bg-success px-3 py-2">Vũ trụ</span>
+            <i class="bi bi-rocket-takeoff text-success fs-5"></i>
+          </div>
+          <h6 class="card-title fw-bold mb-2">Voyager 1 &amp; cuộc đua quỹ đạo</h6>
+          <p class="card-text small text-secondary mb-0">
+            Cập nhật liên lạc không gian sâu, thử nghiệm sinh học và nhiệm vụ Mặt Trăng.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 rounded-3 topic-card" style="--topic-color: #212529;">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge rounded-pill text-bg-dark px-3 py-2">An ninh mạng</span>
+            <i class="bi bi-shield-exclamation text-dark fs-5"></i>
+          </div>
+          <h6 class="card-title fw-bold mb-2">Cảnh báo cập nhật iPhone &amp; tài khoản</h6>
+          <p class="card-text small text-secondary mb-0">
+            Kiểm tra bản vá hệ điều hành và ứng dụng khi có thông báo bất thường.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Tin tức nổi bật -->
+  <section id="products" class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="fw-bold mb-0">Tin Tức Nổi Bật</h4>
+      <a href="tintuc.html" class="text-primary text-decoration-none small fw-semibold">Xem thêm &rarr;</a>
+    </div>
+    <div class="bg-white rounded shadow-sm px-3 px-md-4">
+      <article class="row g-3 align-items-center py-3 border-bottom">
+        <div class="col-5 col-sm-4 col-md-3">
+          <a href="tintuc.html" class="d-block overflow-hidden rounded bg-light">
+            <img src="img/voyager.webp" alt="voyager" class="w-100 object-fit-cover news-thumb" style="height: 110px;">
+          </a>
+        </div>
+        <div class="col-7 col-sm-8 col-md-9">
+          <h5 class="fw-bold mb-1"><a href="tintuc.html" class="text-dark text-decoration-none">Tàu Voyager 1 nối lại liên lạc với Trái Đất sau 4 tuần im lặng</a></h5>
+          <p class="text-secondary small mb-0">Voyager 1 bắt đầu chuyển dữ liệu về Trái Đất sau gần một tháng mất kết nối do sự cố bắt nguồn từ lỗi máy tính.</p>
+        </div>
+      </article>
+      <article class="row g-3 align-items-center py-3 border-bottom">
+        <div class="col-5 col-sm-4 col-md-3">
+          <a href="tintuc.html" class="d-block overflow-hidden rounded bg-light">
+            <img src="img/mouse.webp" alt="mouse-chip" class="w-100 object-fit-cover news-thumb" style="height: 110px;">
+          </a>
+        </div>
+        <div class="col-7 col-sm-8 col-md-9">
+          <h5 class="fw-bold mb-1"><a href="tintuc.html" class="text-dark text-decoration-none">Trung Quốc đưa chuột cấy chip não lên vũ trụ</a></h5>
+          <p class="text-secondary small mb-0">Trung Quốc đưa bốn con chuột, trong đó hai con được cấy thiết bị ghi tín hiệu não, lên quỹ đạo.</p>
+        </div>
+      </article>
+      <article class="row g-3 align-items-center py-3">
+        <div class="col-5 col-sm-4 col-md-3">
+          <a href="tintuc.html" class="d-block overflow-hidden rounded bg-light">
+            <img src="img/mars.webp" alt="mars" class="w-100 object-fit-cover news-thumb" style="height: 110px;">
+          </a>
+        </div>
+        <div class="col-7 col-sm-8 col-md-9">
+          <h5 class="fw-bold mb-1"><a href="tintuc.html" class="text-dark text-decoration-none">Tàu vũ trụ bay lâu nhất quanh Sao Hỏa ngừng hoạt động</a></h5>
+          <p class="text-secondary small mb-0">NASA thông báo tàu quỹ đạo Mars Odyssey đột ngột kết thúc nhiệm vụ khoa học sau 25 năm hoạt động.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Sự kiện nổi bật + Đọc nhiều -->
+  <section id="sukien-nhanh" class="container my-5">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+          <h4 class="fw-bold mb-0">Sự Kiện Nổi Bật</h4>
+          <a href="sukien.html" class="text-primary text-decoration-none small fw-semibold">Xem thêm &rarr;</a>
+        </div>
+        <div class="bg-white rounded shadow-sm px-3 px-md-4">
+          <article class="row g-3 align-items-center py-3 border-bottom">
+            <div class="col-7 col-sm-8 col-md-9">
+              <h5 class="fw-bold mb-1"><a href="sukien.html" class="text-dark text-decoration-none">Shopee thúc đẩy mua sắm cuối năm qua sự kiện 12/12</a></h5>
+              <p class="text-secondary small mb-0">Shopee khởi động sự kiện "12/12 siêu sale sinh nhật" với loạt voucher ưu đãi dịp cuối năm.</p>
+            </div>
+            <div class="col-5 col-sm-4 col-md-3">
+              <a href="sukien.html" class="d-block overflow-hidden rounded bg-light">
+                <img src="img/shoppe.webp" alt="Shopee" class="w-100 object-fit-cover news-thumb" style="height: 110px;">
+              </a>
+            </div>
+          </article>
+          <article class="row g-3 align-items-center py-3 border-bottom">
+            <div class="col-7 col-sm-8 col-md-9">
+              <h5 class="fw-bold mb-1"><a href="sukien.html" class="text-dark text-decoration-none">VinFast tổ chức chuỗi 880 sự kiện 'thu xăng đổi điện' toàn quốc</a></h5>
+              <p class="text-secondary small mb-0">Chuỗi sự kiện diễn ra tại 88 trung tâm thương mại Vincom toàn quốc.</p>
+            </div>
+            <div class="col-5 col-sm-4 col-md-3">
+              <a href="sukien.html" class="d-block overflow-hidden rounded bg-light">
+                <img src="img/vinfast.webp" alt="VinFast" class="w-100 object-fit-cover news-thumb" style="height: 110px;">
+              </a>
+            </div>
+          </article>
+          <article class="row g-3 align-items-center py-3">
+            <div class="col-7 col-sm-8 col-md-9">
+              <h5 class="fw-bold mb-1"><a href="sukien.html" class="text-dark text-decoration-none">Xiaomi ra smartphone gập ngay trước sự kiện iPhone</a></h5>
+              <p class="text-secondary small mb-0">Xiaomi công bố điện thoại 18 Fold có thiết kế gập dạng rộng, chip tự phát triển.</p>
+            </div>
+            <div class="col-5 col-sm-4 col-md-3">
+              <a href="sukien.html" class="d-block overflow-hidden rounded bg-light">
+                <img src="img/xiaomi.webp" alt="Xiaomi" class="w-100 object-fit-cover news-thumb" style="height: 110px;">
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="bg-white rounded shadow-sm p-3 h-100">
+          <h5 class="fw-bold mb-3">Đọc Nhiều Nhất</h5>
+          <ol class="list-group list-group-numbered list-group-flush small top-read-list">
+            <li class="list-group-item"><a href="tintuc.html" class="text-dark text-decoration-none">8 dấu ấn khoa học công nghệ Việt Nam 2026</a></li>
+            <li class="list-group-item"><a href="tintuc.html" class="text-dark text-decoration-none">Tàu Voyager 1 nối lại liên lạc sau 4 tuần</a></li>
+            <li class="list-group-item"><a href="sukien.html" class="text-dark text-decoration-none">Chuỗi 880 sự kiện thu xăng đổi điện</a></li>
+            <li class="list-group-item"><a href="tintuc.html" class="text-dark text-decoration-none">Vì sao cú bắt kép Starship được chú ý?</a></li>
+            <li class="list-group-item"><a href="sukien.html" class="text-dark text-decoration-none">Cặp vệ tinh châu Âu tạo nhật thực nhân tạo</a></li>
+            <li class="list-group-item"><a href="sukien.html" class="text-dark text-decoration-none">Xiaomi công bố điện thoại 18 Fold</a></li>
+            <li class="list-group-item"><a href="sukien.html" class="text-dark text-decoration-none">Shopee khởi động sự kiện "12/12 siêu sale sinh nhật"</a></li>
+            <li class="list-group-item"><a href="tintuc.html" class="text-dark text-decoration-none">Tàu vũ trụ bay lâu nhất ngừng hoạt động</a></li>
+            <li class="list-group-item"><a href="sukien.html" class="text-dark text-decoration-none">Tàu tư nhân lần đầu đổ bộ Mặt Trăng thành công</a></li>
+            <li class="list-group-item"><a href="tintuc.html" class="text-dark text-decoration-none">Trung Quốc đưa chuột cấy chip não lên vũ trụ</a></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dải ảnh ngang -->
+  <section id="Góc Ảnh & Tư Liệu" class="container my-4">
+    <h5 class="fw-bold mb-3">Góc Ảnh &amp; Tư Liệu</h5>
+    <div class="d-flex gap-2 overflow-auto pb-2">
+      <div class="card flex-shrink-0 border-0 shadow-sm lift-card overflow-hidden" style="width: 170px;">
+        <img src="img/voyager.webp" class="card-img-top object-fit-cover news-thumb" style="height: 100px;" alt="">
+        <div class="card-body p-2 small fw-semibold">Không gian sâu</div>
+      </div>
+      <div class="card flex-shrink-0 border-0 shadow-sm lift-card overflow-hidden" style="width: 170px;">
+        <img src="img/mouse.webp" class="card-img-top object-fit-cover news-thumb" style="height: 100px;" alt="">
+        <div class="card-body p-2 small fw-semibold">Thử nghiệm sinh học</div>
+      </div>
+      <div class="card flex-shrink-0 border-0 shadow-sm lift-card overflow-hidden" style="width: 170px;">
+        <img src="img/mars.webp" class="card-img-top object-fit-cover news-thumb" style="height: 100px;" alt="">
+        <div class="card-body p-2 small fw-semibold">Sao Hỏa</div>
+      </div>
+      <div class="card flex-shrink-0 border-0 shadow-sm lift-card overflow-hidden" style="width: 170px;">
+        <img src="img/vinfast.webp" class="card-img-top object-fit-cover news-thumb" style="height: 100px;" alt="">
+        <div class="card-body p-2 small fw-semibold">Xe điện</div>
+      </div>
+      <div class="card flex-shrink-0 border-0 shadow-sm lift-card overflow-hidden" style="width: 170px;">
+        <img src="img/xiaomi.webp" class="card-img-top object-fit-cover news-thumb" style="height: 100px;" alt="">
+        <div class="card-body p-2 small fw-semibold">Di động</div>
+      </div>
+      <div class="card flex-shrink-0 border-0 shadow-sm lift-card overflow-hidden" style="width: 170px;">
+        <img src="img/shoppe.webp" class="card-img-top object-fit-cover news-thumb" style="height: 100px;" alt="">
+        <div class="card-body p-2 small fw-semibold">Thương mại</div>
+      </div>
+      <div class="card flex-shrink-0 border-0 shadow-sm lift-card overflow-hidden" style="width: 170px;">
+        <img src="img/moon.webp" class="card-img-top object-fit-cover news-thumb" style="height: 100px;" alt="">
+        <div class="card-body p-2 small fw-semibold">Khám phá</div>
+      </div>
+      <div class="card flex-shrink-0 border-0 shadow-sm lift-card overflow-hidden" style="width: 170px;">
+        <img src="img/tq.webp" class="card-img-top object-fit-cover news-thumb" style="height: 100px;" alt="">
+        <div class="card-body p-2 small fw-semibold">Phát triển</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thương hiệu đối tác -->
+  <section class="container my-4">
+    <h5 class="fw-bold mb-3">Thương Hiệu Đối Tác</h5>
+    <div class="row row-cols-2 row-cols-sm-4 g-2 text-center">
+      <div class="col"><div class="bg-white py-2 px-3 rounded border lift-card d-flex align-items-center justify-content-center" style="height: 76px;"><img src="img/logo_vn.svg" alt="VinFast" class="img-fluid object-fit-contain" style="max-height: 48px;"></div></div>
+      <div class="col"><div class="bg-white py-2 px-3 rounded border lift-card d-flex align-items-center justify-content-center" style="height: 76px;"><img src="img/gemini.jpg" alt="Gemini" class="img-fluid object-fit-contain" style="max-height: 48px;"></div></div>
+      <div class="col"><div class="bg-white py-2 px-3 rounded border lift-card d-flex align-items-center justify-content-center" style="height: 76px;"><img src="img/logo_shopee.png" alt="Shopee" class="img-fluid object-fit-contain" style="max-height: 48px;"></div></div>
+      <div class="col"><div class="bg-white py-2 px-3 rounded border lift-card d-flex align-items-center justify-content-center" style="height: 76px;"><img src="img/logo_vin.jpg" alt="VIN" class="img-fluid object-fit-contain" style="max-height: 48px;"></div></div>
+    </div>
+  </section>
+
+  <footer class="bg-dark text-white pt-5 pb-3 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5 class="fw-bold text-primary">HOANG.NET</h5>
+          <p class="small text-white-50">Chuyên cung cấp tin tức và sự kiện tại Việt Nam.</p>
+          <p class="small mb-1"><i class="bi bi-geo-alt"></i> TP. Hồ Chí Minh, Việt Nam</p>
+          <p class="small"><i class="bi bi-telephone"></i> Hotline: 0900.000.000</p>
+        </div>
+        <div class="col-md-2">
+          <h6 class="fw-bold">Hỗ Trợ</h6>
+          <ul class="list-unstyled small text-white-50">
+            <li class="mb-1"><a href="#top" class="text-decoration-none text-white-50">Điều khoản sử dụng</a></li>
+            <li class="mb-1"><a href="#top" class="text-decoration-none text-white-50">Chính sách bảo mật</a></li>
+            <li class="mb-1"><a href="#top" class="text-decoration-none text-white-50">Cookies</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <h6 class="fw-bold">Tin tức</h6>
+          <ul class="list-unstyled small text-white-50">
+            <li class="mb-1"><a href="tintuc.html" class="text-decoration-none text-white-50">Công nghệ thông tin</a></li>
+            <li class="mb-1"><a href="tintuc.html" class="text-decoration-none text-white-50">AI</a></li>
+            <li class="mb-1"><a href="sukien.html" class="text-decoration-none text-white-50">Không gian</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="fw-bold">Nhận Tin Tức &amp; Đánh giá</h6>
+          <form class="d-flex" action="#top" method="get">
+            <textarea class="form-control form-control-sm me-2" placeholder="nhập ý kiến..."></textarea>
+            <button class="btn btn-primary btn-sm" type="submit">Gửi</button>
+          </form>
+        </div>
+      </div>
+      <div class="rounded-2 overflow-hidden shadow mt-3" style="border: 1px solid rgba(255, 255, 255, 0.1); min-height: 300px;">
+        <iframe src="https://www.google.com/maps?q=Quan+12,+Thanh+pho+Ho+Chi+Minh&output=embed" width="100%" height="300" style="border: 0;" loading="lazy" title="map"></iframe>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="text-center small text-white-50">&copy; 2026 HOANG.NET. Bố cục mẫu dựng bằng Bootstrap v5.3.</div>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="signin" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5">Đăng nhập</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form action="index.html" method="get">
+          <div class="modal-body">
+            <div class="mb-3"><label class="form-label">Email:</label><input type="email" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label">Mật khẩu:</label><input type="password" class="form-control" required></div>
+          </div>
+          <div class="modal-footer"><button type="submit" class="btn btn-primary w-100">Đăng nhập</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
